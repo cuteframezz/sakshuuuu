@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
+
+  <!-- The birthday intro plays on top of everything, then fades into the photos -->
+  <canvas id="birthday" hidden aria-label="An animated birthday cake, presents and balloons drawn with ASCII characters"></canvas>
+  <button id="skip" class="ui-btn" hidden type="button">Skip intro ▸</button>
+  <button id="sound" class="ui-btn" type="button" aria-pressed="false">♪ music: off</button>
+  <div id="caption" hidden></div>
+
+  <!-- Shown only when there are no photos at all -->
+  <div id="welcome" hidden>
+    <h1>Animated ASCII Portrait</h1>
+    <p>Turn any photo into a living, breathing portrait made of characters.<br />
+       Your photo stays on your computer: nothing is uploaded.</p>
+    <label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden /></label>
+    <p class="small">or drop one anywhere on this page</p>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script src="portrait.js"></script>
+  <!-- Optional: a single photo + settings (created by tools/embed-photo.js, never committed) -->
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="birthday-config.js"></script>
+  <!-- The slideshow photos (created by tools/embed-photos.js) -->
+  <script src="photos.js" onerror="this.remove()"></script>
+  <script src="birthday.js"></script>
+  <script src="animated-ascii.js"></script>
+</body>
+</html>
